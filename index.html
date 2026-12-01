@@ -3,52 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#04060f" />
-  <title>Unlock Next Chapter</title>
+  <meta name="theme-color" content="#050814" />
+  <title>Next Chapter — Countdown</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     :root {
-      --bg-deep: #04060f;
-      --bg-mid: #0a0e1f;
-      --fg: #eef2f9;
-      --fg-dim: #c4cde0;
-      --muted: #5f6f8f;
-      --accent: #00ffc8;
-      --accent-dim: #00b894;
-      --warn: #ff7b45;
-      --gold: #ffd60a;
-      --card: rgba(10, 14, 31, 0.78);
-      --border: rgba(0, 255, 200, 0.14);
-      --border-bright: rgba(0, 255, 200, 0.28);
-      --glow: rgba(0, 255, 200, 0.28);
-      --glow-soft: rgba(0, 255, 200, 0.12);
+      --bg-deep: #050814;
+      --fg: #f1f5f9;
+      --fg-muted: #94a3b8;
+      --fg-subtle: #64748b;
+      --accent: #00f5c4;
+      --warn: #ff8c42;
+      --critical: #ff3b6b;
+      --gold: #ffd166;
+      --card-bg: rgba(11, 16, 33, 0.86);
+      --card-border: rgba(148, 163, 184, 0.16);
+      --card-accent-border: rgba(0, 245, 196, 0.24);
+      --grid-line: rgba(148, 163, 184, 0.045);
+      --glow-primary: rgba(0, 245, 196, 0.2);
+      --glow-secondary: rgba(255, 209, 102, 0.1);
+      --shadow-card: 0 24px 64px -20px rgba(0, 0, 0, 0.75);
     }
 
     @media (prefers-color-scheme: light) {
       :root {
-        --bg-deep: #eef2f8;
-        --bg-mid: #ffffff;
-        --fg: #0b1220;
-        --fg-dim: #2a3548;
-        --muted: #64748b;
-        --accent: #009f7a;
-        --accent-dim: #007a5e;
-        --warn: #d9530a;
-        --gold: #a67c00;
-        --card: rgba(255, 255, 255, 0.88);
-        --border: rgba(0, 159, 122, 0.2);
-        --border-bright: rgba(0, 159, 122, 0.38);
-        --glow: rgba(0, 159, 122, 0.18);
-        --glow-soft: rgba(0, 159, 122, 0.08);
+        --bg-deep: #f1f5f9;
+        --fg: #0f172a;
+        --fg-muted: #475569;
+        --fg-subtle: #64748b;
+        --accent: #059669;
+        --warn: #c2410c;
+        --critical: #be123c;
+        --gold: #b45309;
+        --card-bg: rgba(255, 255, 255, 0.92);
+        --card-border: rgba(15, 23, 42, 0.1);
+        --card-accent-border: rgba(5, 150, 105, 0.25);
+        --grid-line: rgba(15, 23, 42, 0.045);
+        --glow-primary: rgba(5, 150, 105, 0.14);
+        --glow-secondary: rgba(180, 83, 9, 0.08);
+        --shadow-card: 0 20px 50px -20px rgba(15, 23, 42, 0.16);
       }
-      meta[name="theme-color"] { content: "#eef2f8"; }
+      meta[name="theme-color"] { content: "#f1f5f9"; }
     }
 
-    html, body { height: 100%; }
+    html, body {
+      min-height: 100%;
+    }
 
     body {
       min-height: 100vh;
@@ -56,13 +65,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--bg-deep);
+      background:
+        radial-gradient(circle at 50% 0%, var(--glow-primary), transparent 55%),
+        radial-gradient(circle at 85% 90%, var(--glow-secondary), transparent 45%),
+        var(--bg-deep);
       font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
       color: var(--fg);
-      overflow: hidden;
+      overflow-x: hidden;
       position: relative;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
       padding:
         max(16px, env(safe-area-inset-top))
         max(16px, env(safe-area-inset-right))
@@ -70,618 +81,443 @@
         max(16px, env(safe-area-inset-left));
     }
 
-    /* Layered atmospheric background */
-    body::before {
-      content: '';
+    #particles {
       position: fixed;
       inset: 0;
-      background:
-        radial-gradient(ellipse 120% 80% at 50% -10%, var(--glow-soft) 0%, transparent 60%),
-        radial-gradient(ellipse 100% 60% at 50% 110%, var(--glow-soft) 0%, transparent 50%);
       z-index: 0;
       pointer-events: none;
     }
 
-    #particles { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
-
     .grid-overlay {
-      position: fixed; inset: 0; z-index: 2;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
       background-image:
-        linear-gradient(rgba(0,255,200,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,255,200,0.025) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 70% 55% at 50% 45%, black 10%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 45%, black 10%, transparent 75%);
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 15%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 15%, transparent 80%);
       pointer-events: none;
     }
 
-    .ambient-glow {
-      position: fixed; top: 50%; left: 50%; translate: -50% -50%;
-      width: 600px; height: 600px; z-index: 3; pointer-events: none;
-      background: radial-gradient(circle at center, var(--glow) 0%, transparent 68%);
-      filter: blur(90px);
-      opacity: 0.5;
-      animation: pulseGlow 8s ease-in-out infinite;
-      will-change: transform, opacity;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.4; }
-      50% { transform: translate(-50%,-50%) scale(1.12); opacity: 0.65; }
-    }
-
     .card {
-      position: relative; z-index: 10;
-      background: var(--card);
-      backdrop-filter: blur(32px) saturate(1.2);
-      -webkit-backdrop-filter: blur(32px) saturate(1.2);
-      border: 1px solid var(--border);
-      border-radius: 32px;
-      padding: 52px 44px 44px;
-      max-width: 440px;
+      position: relative;
+      z-index: 2;
       width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      backdrop-filter: blur(24px) saturate(1.25);
+      -webkit-backdrop-filter: blur(24px) saturate(1.25);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 32px 28px 28px;
       text-align: center;
-      box-shadow:
-        0 1px 0 0 rgba(255,255,255,0.06) inset,
-        0 0 0 1px rgba(0,255,200,0.04),
-        0 40px 80px -24px rgba(0,0,0,0.75),
-        0 0 140px -30px var(--glow);
-      animation: cardEnter 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      opacity: 0;
-      transform: translateY(24px) scale(0.97);
-    }
-    @keyframes cardEnter {
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      box-shadow: var(--shadow-card);
     }
 
-    /* Decorative top edge accent */
     .card::before {
       content: '';
       position: absolute;
-      top: 0; left: 50%; transform: translateX(-50%);
-      width: 60%; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      opacity: 0.6;
-      border-radius: 100px;
+      top: 0;
+      left: 18%;
+      right: 18%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--card-accent-border), transparent);
     }
 
-    /* Badge */
-    .badge {
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      font-size: 0.68rem;
-      letter-spacing: 0.22em;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
-      font-weight: 700;
-      font-family: 'JetBrains Mono', monospace;
-      background: linear-gradient(135deg, rgba(255,214,10,0.14), rgba(255,214,10,0.03));
-      border: 1px solid rgba(255,214,10,0.22);
-      padding: 7px 16px;
-      border-radius: 100px;
-      margin-bottom: 32px;
-      box-shadow:
-        0 0 24px rgba(255,214,10,0.1),
-        0 1px 0 rgba(255,255,255,0.06) inset;
-      animation: badgeFloat 4s ease-in-out infinite;
-    }
-    @keyframes badgeFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
-    }
-    .badge::before {
-      content: '';
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 8px var(--gold), 0 0 16px rgba(255,214,10,0.5);
-      animation: blink 1.6s ease-in-out infinite;
-    }
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
+      background: color-mix(in srgb, var(--gold) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+      padding: 5px 12px;
+      border-radius: 999px;
     }
 
-    /* Progress ring */
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .target-meta {
+      font-size: 0.8125rem;
+      color: var(--fg-muted);
+      line-height: 1.4;
+    }
+
+    /* Slightly larger ring + generous inner padding so 6-7 char readouts never touch the stroke */
     .ring-wrap {
       position: relative;
-      width: 232px;
-      height: 232px;
-      margin: 0 auto 28px;
+      width: 244px;
+      height: 244px;
+      margin: 0 auto 20px;
     }
+
     svg.ring {
-      width: 100%; height: 100%;
+      width: 100%;
+      height: 100%;
       transform: rotate(-90deg);
-      filter: drop-shadow(0 6px 28px var(--glow-soft));
     }
+
     .ring-track {
       fill: none;
-      stroke: rgba(255,255,255,0.05);
-      stroke-width: 5;
+      stroke: var(--card-border);
+      stroke-width: 6;
     }
+
     .ring-fill {
       fill: none;
-      stroke: url(#grad);
-      stroke-width: 5;
+      stroke: url(#ringGrad);
+      stroke-width: 6;
       stroke-linecap: round;
-      stroke-dasharray: 628.3;
-      stroke-dashoffset: 628.3;
-      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-      filter: drop-shadow(0 0 6px var(--accent));
-    }
-    .ring-ticks { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 1; }
-    @media (prefers-color-scheme: light) {
-      .ring-ticks { stroke: rgba(0,0,0,0.08); }
+      transition: stroke-dashoffset 0.35s ease;
     }
 
     .ring-inner {
       position: absolute;
-      inset: 0;
+      inset: 22px;
+      border-radius: 50%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 0 12px;
     }
 
-    /* Timer display — mobile-first sizing */
     .timer {
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(1.9rem, 8.5vw, 3.6rem);
+      font-size: 1.85rem;
       font-weight: 700;
-      line-height: 1;
-      color: var(--fg);
-      letter-spacing: 0.01em;
-      text-shadow:
-        0 0 30px var(--glow),
-        0 0 60px rgba(0,255,200,0.08);
-      transition: color 0.4s ease, text-shadow 0.4s ease;
+      line-height: 1.1;
       font-variant-numeric: tabular-nums;
-      font-feature-settings: 'tnum';
+      letter-spacing: -0.03em;
       white-space: nowrap;
+      color: var(--fg);
+      transition: color 0.25s ease;
     }
-    /* Day mode needs slightly smaller size to fit "23d 00:00:00" */
+
     .timer.day-mode {
-      font-size: clamp(1.55rem, 7vw, 3rem);
-      letter-spacing: 0;
-    }
-    .timer.warn {
-      color: var(--warn);
-      text-shadow: 0 0 30px rgba(255,123,69,0.4), 0 0 60px rgba(255,123,69,0.12);
-    }
-    .timer.critical {
-      color: #ff2d55;
-      text-shadow: 0 0 30px rgba(255,45,85,0.5), 0 0 60px rgba(255,45,85,0.18);
-      animation: criticalPulse 1s ease-in-out infinite;
-    }
-    @keyframes criticalPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.015); }
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
     }
 
-    .timer-labels {
-      display: flex;
-      justify-content: center;
-      gap: clamp(14px, 3.5vw, 32px);
+    .timer.warn { color: var(--warn); }
+    .timer.critical { color: var(--critical); }
+    .timer.complete { color: var(--accent); }
+
+    .ring-sub {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.16em;
+      font-size: 0.6875rem;
+      color: var(--fg-subtle);
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 500;
-      opacity: 0.75;
-      transition: opacity 0.3s ease;
-    }
-    .timer-labels span {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1px;
-    }
-    .timer-labels .unit {
-      font-size: 0.5rem;
-      opacity: 0.5;
-      letter-spacing: 0.2em;
     }
 
-    /* Status line */
     .status {
-      margin-top: 24px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 500;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      line-height: 1.4;
-      transition: color 0.3s ease;
-      padding: 0 4px;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--fg-muted);
+      min-height: 22px;
     }
+
     .status-dot {
-      width: 7px; height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      animation: dotPulse 2s ease-in-out infinite;
       flex-shrink: 0;
     }
-    @keyframes dotPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
-    .status.warn .status-dot { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
-    .status.critical .status-dot {
-      background: #ff2d55;
-      box-shadow: 0 0 10px #ff2d55;
-      animation: dotPulse 0.5s ease-in-out infinite;
+
+    .status.warn .status-dot { background: var(--warn); }
+    .status.critical .status-dot { background: var(--critical); }
+    .status.complete .status-dot { background: var(--gold); }
+
+    .actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
     }
 
-    /* Toggle button — 48px min height for touch */
     .toggle-btn {
-      margin-top: 32px;
-      padding: 14px 28px;
-      min-height: 48px;
-      border-radius: 12px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      background: linear-gradient(135deg, rgba(0,255,200,0.1), rgba(0,255,200,0.02));
-      border: 1px solid var(--border);
-      color: var(--accent);
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
       width: 100%;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--card-accent-border);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      color: var(--accent);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
       touch-action: manipulation;
     }
-    .toggle-btn::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dim));
-      transform: translateY(101%);
-      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: -1;
-    }
+
     .toggle-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
       color: var(--bg-deep);
-      border-color: var(--border-bright);
-      box-shadow: 0 0 32px var(--glow), 0 4px 16px rgba(0,0,0,0.2);
-    }
-    .toggle-btn:hover::before {
-      transform: translateY(0);
-    }
-    .toggle-btn:active {
-      transform: scale(0.98);
-    }
-    .toggle-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
     }
 
-    /* Reduced motion */
+    .toggle-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (min-width: 640px) {
+      .toggle-btn {
+        width: auto;
+        min-width: 210px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .card {
+        padding: 24px 18px 22px;
+        border-radius: 24px;
+      }
+      .ring-wrap {
+        width: 212px;
+        height: 212px;
+      }
+      .ring-inner {
+        inset: 18px;
+      }
+      .timer {
+        font-size: 1.55rem;
+      }
+      .timer.day-mode {
+        font-size: 1.25rem;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      .ambient-glow { animation: none; opacity: 0.4; }
-    }
-
-    /* ═══════════════════════════════════════
-       MOBILE-FIRST ADJUSTMENTS
-       ═══════════════════════════════════════ */
-
-    /* Small phones (≤ 480px) */
-    @media (max-width: 480px) {
-      body { padding: 12px; }
-      .card {
-        padding: 36px 20px 28px;
-        border-radius: 24px;
-      }
-      .card::before { width: 70%; }
-      .ring-wrap { width: 200px; height: 200px; margin-bottom: 22px; }
-      .timer { font-size: clamp(1.75rem, 9.5vw, 2.6rem); }
-      .timer.day-mode { font-size: clamp(1.4rem, 7.5vw, 2.1rem); }
-      .timer-labels { gap: 10px; font-size: 0.52rem; }
-      .timer-labels .unit { font-size: 0.46rem; }
-      .badge { margin-bottom: 24px; font-size: 0.6rem; padding: 6px 14px; letter-spacing: 0.2em; }
-      .status { margin-top: 20px; font-size: 0.72rem; gap: 8px; }
-      .toggle-btn { margin-top: 26px; font-size: 0.78rem; padding: 13px 24px; }
-    }
-
-    /* Very small phones (≤ 360px) */
-    @media (max-width: 360px) {
-      .card { padding: 32px 16px 24px; }
-      .ring-wrap { width: 172px; height: 172px; }
-      .timer { font-size: clamp(1.5rem, 10vw, 2.1rem); }
-      .timer.day-mode { font-size: clamp(1.2rem, 8vw, 1.7rem); }
-      .timer-labels { gap: 8px; }
-      .badge { font-size: 0.55rem; }
-    }
-
-    /* Landscape phones — compact vertical */
-    @media (max-height: 560px) and (orientation: landscape) {
-      .card {
-        padding: 24px 32px;
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 24px;
-        align-items: center;
-        text-align: left;
-        max-width: 620px;
-      }
-      .badge {
-        grid-column: 1 / -1;
-        margin-bottom: 0;
-        justify-self: center;
-        padding: 5px 12px;
-        font-size: 0.6rem;
-      }
-      .ring-wrap {
-        width: 140px; height: 140px;
-        margin: 0;
-      }
-      .timer { font-size: 1.4rem; }
-      .timer.day-mode { font-size: 1.1rem; }
-      .timer-labels { display: none; }
-      .status {
-        margin-top: 0;
-        justify-content: flex-start;
-        font-size: 0.72rem;
-      }
-      .toggle-btn {
-        grid-column: 1 / -1;
-        margin-top: 0;
-      }
-      /* Stack badge above the two-column content */
-      .card > * { min-width: 0; }
-    }
-
-    /* Tablets (≥ 768px) — restore comfortable spacing */
-    @media (min-width: 768px) {
-      .toggle-btn { width: auto; min-width: 220px; }
-    }
-
-    /* Hover only on devices that support it */
-    @media (hover: none) {
-      .toggle-btn:hover {
-        color: var(--accent);
-        border-color: var(--border);
-        box-shadow: none;
-        transform: none;
-      }
-      .toggle-btn:hover::before { transform: translateY(101%); }
     }
   </style>
 </head>
 <body>
   <canvas id="particles" aria-hidden="true"></canvas>
   <div class="grid-overlay" aria-hidden="true"></div>
-  <div class="ambient-glow" aria-hidden="true"></div>
 
-  <div class="card" role="timer" aria-live="polite" aria-label="Countdown to Unlock Next Chapter">
-    <div class="badge"> 😎</div>
+  <main class="card" aria-label="Countdown to Next Chapter">
+    <header class="header">
+      <div class="pill">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span>Moti</span>
+      </div>
+      <h1 class="title">Unlock Next Chapter</h1>
+      <p id="targetMeta" class="target-meta"></p>
+    </header>
 
     <div class="ring-wrap">
       <svg class="ring" viewBox="0 0 220 220" aria-hidden="true">
         <defs>
-          <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#00ffc8"/>
-            <stop offset="45%" stop-color="#00d4aa"/>
-            <stop offset="100%" stop-color="#ffd60a"/>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00f5c4" />
+            <stop offset="100%" stop-color="#ffd166" />
           </linearGradient>
         </defs>
-        <g class="ring-ticks">
-          <line x1="110" y1="6" x2="110" y2="14"/>
-          <line x1="110" y1="206" x2="110" y2="214"/>
-          <line x1="6" y1="110" x2="14" y2="110"/>
-          <line x1="206" y1="110" x2="214" y2="110"/>
-        </g>
-        <circle class="ring-track" cx="110" cy="110" r="100"/>
-        <circle id="ringFill" class="ring-fill" cx="110" cy="110" r="100"/>
+        <circle class="ring-track" cx="110" cy="110" r="100" />
+        <circle id="ringFill" class="ring-fill" cx="110" cy="110" r="100" />
       </svg>
+
       <div class="ring-inner">
-        <div id="timer" class="timer">00:00:00</div>
-        <div class="timer-labels">
-          <span><span id="hrs">00</span><span class="unit">HRS</span></span>
-          <span><span id="mins">00</span><span class="unit">MIN</span></span>
-          <span><span id="secs">00</span><span class="unit">SEC</span></span>
-        </div>
+        <div id="timer" class="timer" role="timer" aria-live="polite" aria-atomic="true">00:00:00</div>
+        <div id="ringSub" class="ring-sub">hours remaining</div>
       </div>
     </div>
 
-    <div id="status" class="status">
+    <div id="status" class="status" role="status" aria-live="polite">
       <span class="status-dot" aria-hidden="true"></span>
-      <span id="statusText">Unlocking next chapter</span>
+      <span id="statusText">Counting down to release</span>
     </div>
 
-    <button id="toggleMode" class="toggle-btn" aria-pressed="false">Show Days + Time</button>
-  </div>
+    <div class="actions">
+      <button id="toggleMode" type="button" class="toggle-btn" aria-pressed="false">
+        Show Days + Time
+      </button>
+    </div>
+  </main>
 
   <script>
-    /* ──────────────── CONFIG ──────────────── */
     const TARGET_MS = Date.UTC(2026, 11, 24, 10, 30, 0);
-    const RING_SPAN_MS = 24 * 60 * 60 * 1000;
-    const RING_CIRCUMFERENCE = 2 * Math.PI * 100;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const RADIUS = 100;
+    const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-    /* ──────────────── DOM ──────────────── */
-    const timerEl      = document.getElementById('timer');
-    const hrsEl        = document.getElementById('hrs');
-    const minsEl       = document.getElementById('mins');
-    const secsEl       = document.getElementById('secs');
-    const ringFillEl   = document.getElementById('ringFill');
-    const statusEl     = document.getElementById('status');
+    const targetMetaEl = document.getElementById('targetMeta');
+    const timerEl = document.getElementById('timer');
+    const ringSubEl = document.getElementById('ringSub');
+    const ringFillEl = document.getElementById('ringFill');
+    const statusEl = document.getElementById('status');
     const statusTextEl = document.getElementById('statusText');
-    const toggleBtn    = document.getElementById('toggleMode');
+    const toggleBtn = document.getElementById('toggleMode');
+
+    ringFillEl.style.strokeDasharray = CIRCUMFERENCE.toFixed(2);
+
+    const formattedTarget = new Intl.DateTimeFormat(undefined, {
+      dateStyle: 'medium',
+      timeStyle: 'short'
+    }).format(new Date(TARGET_MS));
+    targetMetaEl.textContent = `😎`;
 
     let showDays = false;
-    let rafId = null;
+    let timerId = null;
 
-    /* ──────────────── HELPERS ──────────────── */
-    // pad() only pads if explicitly told — days use natural width (23 not 023)
-    const pad = (n, len = 2) => String(n).padStart(len, '0');
+    const pad2 = (n) => String(n).padStart(2, '0');
 
-    function formatHMS(totalSec) {
-      return {
-        h: Math.floor(totalSec / 3600),
-        m: Math.floor((totalSec % 3600) / 60),
-        s: totalSec % 60
-      };
+    function decompose(totalSec) {
+      const days = Math.floor(totalSec / 86400);
+      const remAfterDays = totalSec % 86400;
+      const hours = Math.floor(remAfterDays / 3600);
+      const minutes = Math.floor((remAfterDays % 3600) / 60);
+      const seconds = totalSec % 60;
+      return { days, hours, minutes, seconds, totalHours: Math.floor(totalSec / 3600) };
     }
 
-    function formatDHMS(totalSec) {
-      const rem = totalSec % 86400;
-      return {
-        d: Math.floor(totalSec / 86400),
-        h: Math.floor(rem / 3600),
-        m: Math.floor((rem % 3600) / 60),
-        s: rem % 60
-      };
-    }
-
-    /* ──────────────── RING PROGRESS ──────────────── */
     function updateRing(remainingMs) {
-      const p = Math.max(0, Math.min(1, 1 - remainingMs / RING_SPAN_MS));
-      ringFillEl.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - p);
+      if (remainingMs <= 0) {
+        ringFillEl.style.strokeDashoffset = '0';
+        return;
+      }
+      const dayRem = remainingMs % DAY_MS;
+      const dayProgress = dayRem === 0 ? 0 : 1 - (dayRem / DAY_MS);
+      ringFillEl.style.strokeDashoffset = (CIRCUMFERENCE * (1 - dayProgress)).toFixed(2);
     }
 
-    /* ──────────────── MAIN UPDATE ──────────────── */
-    function updateCountdown() {
-      const remaining = Math.max(0, TARGET_MS - Date.now());
-      const totalSec = Math.floor(remaining / 1000);
+    function render() {
+      const remainingMs = Math.max(0, TARGET_MS - Date.now());
+      const totalSec = Math.floor(remainingMs / 1000);
+      const { days, hours, minutes, seconds, totalHours } = decompose(totalSec);
 
-      if (showDays) {
-        const { d, h, m, s } = formatDHMS(totalSec);
-        // Days shown naturally: "23d" not "023d"
-        timerEl.textContent = `${d}d ${pad(h)}:${pad(m)}:${pad(s)}`;
-        hrsEl.textContent = pad(h);
-        minsEl.textContent = pad(m);
-        secsEl.textContent = pad(s);
-        timerEl.classList.add('day-mode');
-      } else {
-        const { h, m, s } = formatHMS(totalSec);
-        timerEl.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
-        hrsEl.textContent = pad(h);
-        minsEl.textContent = pad(m);
-        secsEl.textContent = pad(s);
-        timerEl.classList.remove('day-mode');
-      }
+      updateRing(remainingMs);
 
-      updateRing(remaining);
-
-      const isCritical = remaining <= 60 * 60 * 1000;
-      const isWarn     = remaining <= 24 * 60 * 60 * 1000;
-
-      timerEl.classList.toggle('warn', isWarn && !isCritical);
-      timerEl.classList.toggle('critical', isCritical);
-      statusEl.classList.toggle('warn', isWarn && !isCritical);
-      statusEl.classList.toggle('critical', isCritical);
-
-      if (remaining === 0) {
+      if (remainingMs === 0) {
         timerEl.textContent = showDays ? '0d 00:00:00' : '00:00:00';
-        hrsEl.textContent = minsEl.textContent = secsEl.textContent = '00';
-        statusTextEl.textContent = '🎉 Next chapter unlocked!';
-        statusEl.classList.add('critical');
-        cancelAnimationFrame(rafId);
+        ringSubEl.textContent = 'unlocked';
+        timerEl.className = `timer complete${showDays ? ' day-mode' : ''}`;
+        statusEl.className = 'status complete';
+        statusTextEl.textContent = 'Next chapter unlocked';
+
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
         return;
       }
 
-      if (isCritical) {
-        statusTextEl.textContent = '⚡ Unlocking in minutes';
-      } else if (isWarn) {
-        statusTextEl.textContent = '⏰ Less than 24 hours to unlock';
+      if (showDays) {
+        timerEl.textContent = `${days}d ${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
+        ringSubEl.textContent = `${days} ${days === 1 ? 'day' : 'days'} left`;
       } else {
-        statusTextEl.textContent = 'Unlocking next chapter';
+        timerEl.textContent = `${pad2(totalHours)}:${pad2(minutes)}:${pad2(seconds)}`;
+        ringSubEl.textContent = '24h cycle progress';
+      }
+
+      const isCritical = remainingMs <= 60 * 60 * 1000;
+      const isWarn = !isCritical && remainingMs <= DAY_MS;
+      const stateClass = isCritical ? 'critical' : isWarn ? 'warn' : '';
+
+      timerEl.className = `timer ${stateClass}${showDays ? ' day-mode' : ''}`.trim();
+      statusEl.className = `status ${stateClass}`.trim();
+
+      if (isCritical) {
+        statusTextEl.textContent = 'Unlocking within the hour';
+      } else if (isWarn) {
+        statusTextEl.textContent = 'Less than 24 hours remaining';
+      } else {
+        statusTextEl.textContent = 'Counting down to release';
       }
     }
 
-    function tick() {
-      updateCountdown();
-      rafId = requestAnimationFrame(tick);
-    }
-
-    /* ──────────────── TOGGLE ──────────────── */
     toggleBtn.addEventListener('click', () => {
       showDays = !showDays;
-      toggleBtn.textContent = showDays ? 'Show Hours Only' : 'Show Days + Time';
-      toggleBtn.setAttribute('aria-pressed', showDays);
-      updateCountdown();
+      toggleBtn.textContent = showDays ? 'Show Total Hours' : 'Show Days + Time';
+      toggleBtn.setAttribute('aria-pressed', String(showDays));
+      render();
     });
 
-    /* ──────────────── PARTICLE FIELD ──────────────── */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
-    let particles = [];
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let w = 0, h = 0;
+    let dots = [];
+    let viewW = window.innerWidth;
+    let viewH = window.innerHeight;
 
-    // Reduce particle count on small screens for battery/perf
-    const isMobile = window.matchMedia('(max-width: 480px)').matches;
-    const PARTICLE_COUNT = isMobile ? 30 : 50;
-    const COLORS = ['#00ffc8', '#00d4aa', '#ffd60a', '#ffffff'];
+    function initDots() {
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = viewW * dpr;
+      canvas.height = viewH * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    class Particle {
-      constructor() { this.reset(true); }
-      reset(init = false) {
-        this.x = Math.random() * w;
-        this.y = init ? Math.random() * h : h + 20;
-        this.r = Math.random() * 1.6 + 0.3;
-        this.speed = Math.random() * 0.5 + 0.12;
-        this.drift = (Math.random() - 0.5) * 0.25;
-        this.opacity = Math.random() * 0.4 + 0.12;
-        this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
-        this.phase = Math.random() * Math.PI * 2;
-      }
-      update() {
-        this.y -= this.speed;
-        this.x += this.drift + Math.sin(this.phase + Date.now() * 0.0008) * 0.12;
-        this.phase += 0.004;
-        if (this.y < -20 || this.x < -20 || this.x > w + 20) this.reset();
-      }
-      draw() {
+      const count = viewW < 480 ? 18 : 32;
+      dots = Array.from({ length: count }, () => ({
+        x: Math.random() * viewW,
+        y: Math.random() * viewH,
+        r: Math.random() * 1.5 + 0.6,
+        vy: -(Math.random() * 0.35 + 0.1),
+        alpha: Math.random() * 0.35 + 0.1
+      }));
+    }
+
+    function stepDots() {
+      ctx.clearRect(0, 0, viewW, viewH);
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#00f5c4';
+      for (const d of dots) {
+        d.y += d.vy;
+        if (d.y < -10) d.y = viewH + 10;
+        ctx.globalAlpha = d.alpha;
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.globalAlpha = this.opacity;
-        ctx.shadowColor = this.color;
-        ctx.shadowBlur = 6;
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.globalAlpha = 1;
       }
+      ctx.globalAlpha = 1;
+      if (!prefersReducedMotion) requestAnimationFrame(stepDots);
     }
 
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = canvas.width = window.innerWidth * dpr;
-      h = canvas.height = window.innerHeight * dpr;
-      ctx.scale(dpr, dpr);
-      particles = Array.from({ length: PARTICLE_COUNT }, () => new Particle());
-    }
+    initDots();
+    stepDots();
+    window.addEventListener('resize', initDots);
 
-    function animateParticles() {
-      const cw = window.innerWidth, ch = window.innerHeight;
-      ctx.clearRect(0, 0, cw, ch);
-      particles.forEach(p => { p.update(); p.draw(); });
-      requestAnimationFrame(animateParticles);
-    }
-
-    window.addEventListener('resize', resize);
-    resize();
-    animateParticles();
-
-    /* ──────────────── START ──────────────── */
-    updateCountdown();
-    tick();
-
-    window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+    render();
+    timerId = setInterval(render, 1000);
   </script>
 </body>
 </html>
