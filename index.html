@@ -18,21 +18,22 @@
 
     :root {
       --bg-deep: #070510;
-      --bg-panel: rgba(14, 10, 28, 0.84);
       --fg: #f8fafc;
-      --fg-muted: #a5b4fc;
+      --fg-muted: #c7d2fe;
       --pink: #ff2a85;
       --cyan: #00f0ff;
       --yellow: #ffe600;
       --warn: #ff8c42;
       --critical: #ff2a55;
-      --border-pink: rgba(255, 42, 133, 0.34);
-      --border-cyan: rgba(0, 240, 255, 0.28);
-      --grid-line: rgba(0, 240, 255, 0.055);
-      --shadow-neon:
-        0 28px 70px -18px rgba(0, 0, 0, 0.85),
-        0 0 40px -12px rgba(255, 42, 133, 0.28),
-        0 0 60px -20px rgba(0, 240, 255, 0.22);
+      --border-pink: rgba(255, 42, 133, 0.42);
+      --border-cyan: rgba(0, 240, 255, 0.34);
+      --grid-line: rgba(0, 240, 255, 0.06);
+
+      --beat: 0.384615s;
+      --beat-half: 0.192308s;
+      --beat-2: 0.769231s;
+      --beat-4: 1.538462s;
+      --cycle-11: 4.230769s;
     }
 
     html, body { min-height: 100%; }
@@ -44,15 +45,15 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 20% 10%, rgba(255, 42, 133, 0.24), transparent 48%),
-        radial-gradient(circle at 82% 88%, rgba(0, 240, 255, 0.22), transparent 50%),
+        radial-gradient(circle at 20% 10%, rgba(255, 42, 133, 0.28), transparent 50%),
+        radial-gradient(circle at 82% 88%, rgba(0, 240, 255, 0.25), transparent 52%),
         var(--bg-deep);
       font-family: 'Space Grotesk', 'Noto Sans Myanmar', system-ui, sans-serif;
       color: var(--fg);
       overflow-x: hidden;
       position: relative;
       -webkit-font-smoothing: antialiased;
-      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      padding: 12px;
     }
 
     #particles {
@@ -80,48 +81,50 @@
       z-index: 2;
       width: 100%;
       max-width: 430px;
-      background: var(--bg-panel);
-      backdrop-filter: blur(26px) saturate(1.35);
-      -webkit-backdrop-filter: blur(26px) saturate(1.35);
+      background: linear-gradient(155deg, rgba(20, 14, 42, 0.28), rgba(10, 7, 22, 0.16));
+      backdrop-filter: blur(6px) saturate(1.2);
+      -webkit-backdrop-filter: blur(6px) saturate(1.2);
       border: 1px solid var(--border-pink);
-      border-radius: 26px;
-      padding: 28px 26px 24px;
+      border-radius: 24px;
+      padding: 18px 16px 16px;
       text-align: center;
-      box-shadow: var(--shadow-neon);
+      box-shadow:
+        0 24px 60px -18px rgba(0, 0, 0, 0.65),
+        0 0 36px -10px rgba(255, 42, 133, 0.28),
+        0 0 50px -16px rgba(0, 240, 255, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
       overflow: hidden;
     }
 
     .card::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 2px;
       background: linear-gradient(90deg, var(--cyan), var(--pink), var(--yellow));
     }
 
-    .hud-corner { position: absolute; width: 14px; height: 14px; pointer-events: none; opacity: 0.75; }
-    .hud-corner.tl { top: 12px; left: 12px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
-    .hud-corner.tr { top: 12px; right: 12px; border-top: 2px solid var(--pink); border-right: 2px solid var(--pink); }
-    .hud-corner.bl { bottom: 12px; left: 12px; border-bottom: 2px solid var(--pink); border-left: 2px solid var(--pink); }
-    .hud-corner.br { bottom: 12px; right: 12px; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
+    .hud-corner { position: absolute; width: 12px; height: 12px; pointer-events: none; opacity: 0.85; }
+    .hud-corner.tl { top: 10px; left: 10px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
+    .hud-corner.tr { top: 10px; right: 10px; border-top: 2px solid var(--pink); border-right: 2px solid var(--pink); }
+    .hud-corner.bl { bottom: 10px; left: 10px; border-bottom: 2px solid var(--pink); border-left: 2px solid var(--pink); }
+    .hud-corner.br { bottom: 10px; right: 10px; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
 
-    .header { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .header { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-bottom: 10px; }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-family: 'JetBrains Mono', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.65rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--yellow);
-      background: linear-gradient(135deg, rgba(255, 42, 133, 0.18), rgba(0, 240, 255, 0.12));
-      border: 1px solid rgba(255, 230, 0, 0.35);
-      padding: 5px 14px;
+      background: rgba(14, 10, 28, 0.35);
+      border: 1px solid rgba(255, 230, 0, 0.42);
+      padding: 4px 12px;
       border-radius: 999px;
     }
 
@@ -131,41 +134,48 @@
       border-radius: 50%;
       background: var(--pink);
       box-shadow: 0 0 8px var(--pink);
-      animation: pulse 1.8s ease-in-out infinite;
+      animation: pulse var(--beat) ease-in-out infinite;
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
+      0%, 100% { opacity: 1; transform: scale(1.2); }
+      50% { opacity: 0.4; transform: scale(0.72); }
     }
 
     .title {
       font-family: 'Noto Sans Myanmar', 'Space Grotesk', sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.2rem;
       font-weight: 700;
       line-height: 1.3;
       background: linear-gradient(90deg, #ffffff 15%, #f9a8d4 60%, #67e8f9 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65));
     }
 
     .sub-caption {
-      font-size: 0.85rem;
+      font-size: 0.75rem;
       font-weight: 500;
       color: var(--fg-muted);
-      letter-spacing: 0.04em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
     }
 
-    .ring-wrap { position: relative; width: 242px; height: 242px; margin: 0 auto 18px; }
-    svg.ring { width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 0 14px rgba(255, 42, 133, 0.28)); }
-    .ring-track { fill: none; stroke: rgba(255, 255, 255, 0.07); stroke-width: 6; }
-    .ring-fill { fill: none; stroke: url(#ringGrad); stroke-width: 6.5; stroke-linecap: round; transition: stroke-dashoffset 0.35s ease; }
+    /* ── BIGGER Countdown Ring ── */
+    .ring-wrap {
+      position: relative;
+      width: min(260px, 78vw);
+      height: min(260px, 78vw);
+      margin: 0 auto 8px;
+    }
+    svg.ring { width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 0 18px rgba(255, 42, 133, 0.4)); }
+    .ring-track { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 6; }
+    .ring-fill { fill: none; stroke: url(#ringGrad); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.35s ease; }
 
     .ring-inner {
       position: absolute;
-      inset: 22px;
+      inset: 24px;
       border-radius: 50%;
-      background: radial-gradient(circle at center, rgba(255, 42, 133, 0.08), transparent 72%);
+      background: radial-gradient(circle at center, rgba(7, 5, 16, 0.25), transparent 72%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -175,16 +185,16 @@
 
     .timer {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.82rem;
+      font-size: clamp(1.8rem, 7.5vw, 2.4rem);
       font-weight: 700;
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.03em;
       white-space: nowrap;
       color: var(--fg);
-      text-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
+      text-shadow: 0 2px 22px rgba(0, 240, 255, 0.5), 0 2px 8px rgba(0, 0, 0, 0.8);
     }
-    .timer.day-mode { font-size: 1.42rem; letter-spacing: -0.02em; }
+    .timer.day-mode { font-size: clamp(1.4rem, 6vw, 1.9rem); letter-spacing: -0.02em; }
     .timer.warn { color: var(--warn); }
     .timer.critical { color: var(--critical); }
     .timer.complete { color: var(--cyan); }
@@ -195,98 +205,359 @@
       color: var(--cyan);
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
 
     .status {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-size: 0.85rem;
+      gap: 6px;
+      font-size: 0.78rem;
       font-weight: 500;
       color: var(--fg-muted);
-      min-height: 22px;
+      min-height: 20px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
     }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
     .status.warn .status-dot { background: var(--warn); }
     .status.critical .status-dot { background: var(--critical); }
     .status.complete .status-dot { background: var(--yellow); }
 
-    .actions { margin-top: 18px; display: flex; justify-content: center; }
+    .actions { margin-top: 8px; display: flex; justify-content: center; }
 
     .toggle-btn {
       width: 100%;
-      min-height: 44px;
-      padding: 10px 18px;
+      min-height: 42px;
+      padding: 10px 16px;
       border-radius: 12px;
       border: 1px solid var(--border-cyan);
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(255, 42, 133, 0.1));
+      background: rgba(14, 10, 28, 0.32);
       color: var(--fg);
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+      touch-action: manipulation;
     }
-    .toggle-btn:hover {
+    .toggle-btn:hover, .toggle-btn:active {
       border-color: var(--pink);
-      background: linear-gradient(135deg, rgba(255, 42, 133, 0.28), rgba(0, 240, 255, 0.22));
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.32), rgba(0, 240, 255, 0.25));
     }
 
-    .bgm-deck {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: rgba(7, 5, 16, 0.65);
-      border: 1px solid rgba(255, 42, 133, 0.24);
+    /* ══════════════════════════════════════════
+       SMALLER DANCING CHARACTER
+       ══════════════════════════════════════════ */
+    .dancer-stage {
+      margin-top: 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 110px;
+    }
+
+    .dancer-wrap {
+      width: 95px;
+      height: 100px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      perspective: 400px;
+    }
+
+    .anime-dancer {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.45));
+      transform-style: preserve-3d;
+    }
+
+    .dancer-meta {
+      margin-top: 5px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .eq-bars { display: flex; align-items: flex-end; gap: 2.5px; height: 12px; }
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--cyan), var(--pink));
+      animation: eqBounce var(--beat-half) cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+      animation-play-state: paused;
+    }
+    .eq-bar:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .eq-bar:nth-child(2) { height: 10px; animation-delay: -0.06s; }
+    .eq-bar:nth-child(3) { height: 12px; animation-delay: -0.12s; }
+    .eq-bar:nth-child(4) { height: 8px; animation-delay: -0.04s; }
+    .eq-bar:nth-child(5) { height: 11px; animation-delay: -0.1s; }
+    .eq-bar:nth-child(6) { height: 6px; animation-delay: -0.15s; }
+
+    .robot-rig {
+      transform-origin: 70px 120px;
+      transform-style: preserve-3d;
+      animation-play-state: paused;
+    }
+    .robot-body {
+      transform-origin: 70px 88px;
+      animation: robotBodyBounce var(--beat) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation-play-state: paused;
+    }
+    .robot-head {
+      transform-origin: 70px 48px;
+      animation: robotHeadBob var(--beat) cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+      animation-play-state: paused;
+    }
+    .robot-ant-l {
+      transform-origin: 56px 28px;
+      animation: antSwingL var(--beat-2) cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+      animation-play-state: paused;
+    }
+    .robot-ant-r {
+      transform-origin: 84px 28px;
+      animation: antSwingR var(--beat-2) cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+      animation-play-state: paused;
+    }
+    .robot-arm-l {
+      transform-origin: 48px 74px;
+      transform: rotate(-15deg);
+    }
+    .robot-arm-r {
+      transform-origin: 92px 74px;
+      transform: rotate(15deg);
+    }
+    .robot-leg-l {
+      transform-origin: 60px 104px;
+      animation: robotLegL var(--beat) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation-play-state: paused;
+    }
+    .robot-leg-r {
+      transform-origin: 80px 104px;
+      animation: robotLegR var(--beat) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation-play-state: paused;
+    }
+    .robot-floor {
+      transform-origin: 70px 130px;
+      animation: robotFloorPulse var(--beat) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation-play-state: paused;
+    }
+    .robot-eye-glow {
+      animation: eyeGlow var(--beat-2) ease-in-out infinite;
+      animation-play-state: paused;
+    }
+    .robot-spark {
+      animation: sparkFloat var(--beat-4) ease-out infinite;
+      animation-play-state: paused;
+    }
+    .robot-spark-2 {
+      animation: sparkFloat var(--beat-4) ease-out infinite;
+      animation-delay: calc(var(--beat-2) * -1);
+      animation-play-state: paused;
+    }
+    .robot-scan {
+      animation: scanLine var(--beat-2) ease-in-out infinite;
+      animation-play-state: paused;
+    }
+
+    .is-playing .robot-rig {
+      animation: robotRigMove var(--cycle-11) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation-play-state: running !important;
+    }
+    .is-playing .robot-body,
+    .is-playing .robot-head,
+    .is-playing .robot-ant-l,
+    .is-playing .robot-ant-r,
+    .is-playing .robot-leg-l,
+    .is-playing .robot-leg-r,
+    .is-playing .robot-floor,
+    .is-playing .robot-eye-glow,
+    .is-playing .robot-spark,
+    .is-playing .robot-spark-2,
+    .is-playing .robot-scan,
+    .is-playing .eq-bar {
+      animation-play-state: running !important;
+    }
+    .is-playing .robot-arm-r {
+      animation: robotArmR11 var(--cycle-11) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .is-playing .robot-arm-l {
+      animation: robotArmL11 var(--cycle-11) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes robotRigMove {
+      0%, 81.8% { transform: translateX(0px) translateY(0px) rotate(0deg) scaleX(1); }
+      84.5% { transform: translateX(-6px) translateY(-4px) rotate(-7deg) scaleX(0.9); }
+      87.5% { transform: translateX(6px) translateY(-3px) rotate(7deg) scaleX(0.82); }
+      90.5% { transform: translateX(-5px) translateY(-4px) rotate(-5deg) scaleX(0.74); }
+      94.0% { transform: translateX(5px) translateY(-3px) rotate(4deg) scaleX(0.85); }
+      100% { transform: translateX(0px) translateY(0px) rotate(0deg) scaleX(1); }
+    }
+
+    @keyframes robotArmR11 {
+      0% { transform: translate(0px, 0px) rotate(15deg) scaleY(1); }
+      6%, 16% { transform: translate(-6px, -8px) rotate(85deg) scaleY(1.1); }
+      18%, 25% { transform: translate(-6px, -7px) rotate(82deg) scaleY(1.06); }
+      27%, 35% { transform: translate(-7px, -10px) rotate(96deg) scaleY(-1.1); }
+      36%, 44% { transform: translate(-7px, -9px) rotate(94deg) scaleY(-1.06); }
+      46%, 54% { transform: translate(-20px, -6px) rotate(120deg) scaleY(0.85); }
+      55%, 63% { transform: translate(-16px, -4px) rotate(115deg) scaleY(0.85); }
+      65%, 72% { transform: translate(-12px, -22px) rotate(150deg) scaleY(0.9); }
+      73%, 80% { transform: translate(-12px, -22px) rotate(150deg) scaleY(0.9); }
+      81.8%, 89% { transform: translate(-20px, 14px) rotate(128deg) scaleY(0.82); }
+      90%, 93% { transform: translate(-20px, 14px) rotate(128deg) scaleY(0.82); }
+      94%, 100% { transform: translate(0px, 0px) rotate(15deg) scaleY(1); }
+    }
+
+    @keyframes robotArmL11 {
+      0%, 16% { transform: translate(0px, 0px) rotate(-15deg) scaleY(1); }
+      18%, 35% { transform: translate(6px, -8px) rotate(-85deg) scaleY(1.1); }
+      36%, 54% { transform: translate(7px, -10px) rotate(-96deg) scaleY(-1.1); }
+      55%, 72% { transform: translate(20px, -6px) rotate(-120deg) scaleY(0.85); }
+      73%, 89% { transform: translate(12px, -22px) rotate(-150deg) scaleY(0.9); }
+      90%, 94% { transform: translate(20px, 14px) rotate(-128deg) scaleY(0.82); }
+      95%, 100% { transform: translate(0px, 0px) rotate(-15deg) scaleY(1); }
+    }
+
+    @keyframes robotBodyBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.04); }
+    }
+
+    @keyframes eqBounce {
+      0% { transform: scaleY(0.28); }
+      100% { transform: scaleY(1.05); }
+    }
+
+    @keyframes robotHeadBob {
+      0%, 100% { transform: rotate(6deg) translateY(0px); }
+      50% { transform: rotate(-6deg) translateY(-2px); }
+    }
+
+    @keyframes antSwingL {
+      0%, 100% { transform: rotate(18deg) scaleX(1.05); }
+      50% { transform: rotate(-12deg) scaleX(0.95); }
+    }
+
+    @keyframes antSwingR {
+      0%, 100% { transform: rotate(-12deg) scaleX(0.95); }
+      50% { transform: rotate(18deg) scaleX(1.05); }
+    }
+
+    @keyframes robotLegL {
+      0%, 100% { transform: rotate(-8deg) translateY(0px); }
+      50% { transform: rotate(6deg) translateY(-3px); }
+    }
+
+    @keyframes robotLegR {
+      0%, 100% { transform: rotate(6deg) translateY(-3px); }
+      50% { transform: rotate(-8deg) translateY(0px); }
+    }
+
+    @keyframes robotFloorPulse {
+      0% { transform: scale(0.85); opacity: 0.95; }
+      100% { transform: scale(1.25); opacity: 0.15; }
+    }
+
+    @keyframes eyeGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    @keyframes sparkFloat {
+      0% { transform: translateY(4px) scale(0.7); opacity: 0; }
+      25% { opacity: 0.9; }
+      100% { transform: translateY(-20px) scale(1.1); opacity: 0; }
+    }
+
+    @keyframes scanLine {
+      0%, 100% { transform: translateY(-1px); opacity: 0.7; }
+      50% { transform: translateY(1px); opacity: 1; }
+    }
+
+    /* ── SMALLER BGM Deck ── */
+    .bgm-deck {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(7, 5, 16, 0.28);
+      border: 1px solid rgba(255, 42, 133, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       text-align: left;
     }
-    .bgm-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .bgm-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .bgm-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .bgm-info { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
 
     .bgm-play {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       border: 1px solid var(--pink);
-      background: rgba(255, 42, 133, 0.18);
+      background: rgba(255, 42, 133, 0.22);
       color: #fff;
-      font-size: 0.85rem;
+      font-size: 0.7rem;
       display: grid;
       place-items: center;
       cursor: pointer;
       flex-shrink: 0;
+      touch-action: manipulation;
     }
-    .bgm-play:hover { background: var(--pink); }
+    .bgm-play:hover, .bgm-play:active { background: var(--pink); }
 
     .bgm-label {
       font-family: 'JetBrains Mono', sans-serif;
-      font-size: 0.6rem;
+      font-size: 0.5rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--pink);
     }
     .bgm-title {
-      font-size: 0.78rem;
+      font-size: 0.65rem;
       font-weight: 600;
       color: var(--fg);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 2px;
+      margin-top: 1px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
     }
     .bgm-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 5px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.55rem;
       color: var(--fg-muted);
     }
-    .vol-slider { flex: 1; accent-color: var(--pink); height: 4px; cursor: pointer; }
+    .vol-slider { flex: 1; accent-color: var(--pink); height: 3px; cursor: pointer; }
+
+    @media (max-width: 360px) {
+      .card { padding: 14px 12px 12px; border-radius: 20px; }
+      .title { font-size: 1.05rem; }
+      .ring-wrap { width: min(220px, 70vw); height: min(220px, 70vw); }
+      .dancer-wrap { width: 80px; height: 85px; }
+      .timer { font-size: 1.5rem; }
+      .timer.day-mode { font-size: 1.2rem; }
+    }
+
+    @media (max-height: 600px) and (orientation: landscape) {
+      .card { max-width: 480px; padding: 10px 16px 8px; }
+      .ring-wrap { width: 130px; height: 130px; margin-bottom: 5px; }
+      .dancer-stage { min-height: 90px; margin-top: 5px; }
+      .dancer-wrap { width: 70px; height: 75px; }
+      .header { margin-bottom: 5px; }
+      .title { font-size: 1rem; }
+      .actions { margin-top: 5px; }
+      .toggle-btn { min-height: 34px; font-size: 0.72rem; }
+      .timer { font-size: 1.1rem; }
+      .bgm-deck { margin-top: 5px; padding: 6px 8px; }
+    }
   </style>
 </head>
 <body>
@@ -308,6 +579,7 @@
       <p class="sub-caption">😎</p>
     </header>
 
+    <!-- ═══ BIGGER COUNTDOWN ═══ -->
     <div class="ring-wrap">
       <svg class="ring" viewBox="0 0 220 220" aria-hidden="true">
         <defs>
@@ -338,6 +610,117 @@
       </button>
     </div>
 
+    <!-- ═══ SMALLER Dancer ═══ -->
+    <section id="dancerStage" class="dancer-stage" aria-label="Dancing Cyber Robot">
+      <div class="dancer-wrap">
+        <svg class="anime-dancer" viewBox="0 0 140 140" aria-hidden="true">
+          <defs>
+            <linearGradient id="robotBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22d3ee" />
+              <stop offset="50%" stop-color="#0ea5e9" />
+              <stop offset="100%" stop-color="#1e3a8a" />
+            </linearGradient>
+            <linearGradient id="robotHeadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e0f2fe" />
+              <stop offset="100%" stop-color="#7dd3fc" />
+            </linearGradient>
+            <linearGradient id="visorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#1e293b" />
+            </linearGradient>
+            <radialGradient id="eyeCoreGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#00f0ff" />
+              <stop offset="60%" stop-color="#22d3ee" />
+              <stop offset="100%" stop-color="#0ea5e9" />
+            </radialGradient>
+            <linearGradient id="armGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0369a1" />
+            </linearGradient>
+            <linearGradient id="chestGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1e293b" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+          </defs>
+
+          <text class="robot-spark" x="16" y="46" fill="#00f0ff" font-size="10" font-weight="700">✦</text>
+          <text class="robot-spark-2" x="118" y="40" fill="#ffe600" font-size="11" font-weight="700">✦</text>
+
+          <ellipse class="robot-floor" cx="70" cy="130" rx="36" ry="8" fill="none" stroke="#00f0ff" stroke-width="2" />
+          <ellipse cx="70" cy="130" rx="24" ry="5" fill="rgba(0, 240, 255, 0.2)" />
+
+          <g class="robot-rig">
+            <g class="robot-leg-l">
+              <rect x="55" y="102" width="10" height="20" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2" />
+              <rect x="52" y="118" width="16" height="6" rx="3" fill="#0ea5e9" />
+            </g>
+            <g class="robot-leg-r">
+              <rect x="75" y="102" width="10" height="20" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2" />
+              <rect x="72" y="118" width="16" height="6" rx="3" fill="#0ea5e9" />
+            </g>
+
+            <g class="robot-body">
+              <rect x="50" y="64" width="40" height="42" rx="10" fill="url(#robotBodyGrad)" stroke="#67e8f9" stroke-width="1.2" />
+              
+              <rect x="58" y="72" width="24" height="16" rx="4" fill="url(#chestGrad)" stroke="#38bdf8" stroke-width="0.8" />
+              <rect x="61" y="76" width="6" height="7" rx="1.5" fill="#00f0ff" opacity="0.75" />
+              <rect x="69" y="76" width="6" height="7" rx="1.5" fill="#ffe600" opacity="0.75" />
+              <rect x="77" y="76" width="3" height="7" rx="1" fill="#ff2a85" opacity="0.85" />
+              
+              <rect x="52" y="96" width="36" height="6" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="0.8" />
+              <circle cx="70" cy="99" r="2.5" fill="#00f0ff" />
+
+              <g class="robot-arm-l">
+                <rect x="36" y="70" width="10" height="24" rx="5" fill="url(#armGrad)" stroke="#0ea5e9" stroke-width="0.8" />
+                <circle cx="41" cy="68" r="4" fill="#38bdf8" stroke="#0ea5e9" stroke-width="0.6" />
+                <circle cx="41" cy="93" r="3.5" fill="#22d3ee" />
+              </g>
+              <g class="robot-arm-r">
+                <rect x="94" y="70" width="10" height="24" rx="5" fill="url(#armGrad)" stroke="#0ea5e9" stroke-width="0.8" />
+                <circle cx="99" cy="68" r="4" fill="#38bdf8" stroke="#0ea5e9" stroke-width="0.6" />
+                <circle cx="99" cy="93" r="3.5" fill="#22d3ee" />
+              </g>
+
+              <g class="robot-head">
+                <g class="robot-ant-l">
+                  <line x1="56" y1="40" x2="48" y2="24" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="48" cy="23" r="3" fill="#ffe600" stroke="#fff" stroke-width="0.8" />
+                </g>
+                <g class="robot-ant-r">
+                  <line x1="84" y1="40" x2="92" y2="24" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="92" cy="23" r="3" fill="#ff2a85" stroke="#fff" stroke-width="0.8" />
+                </g>
+
+                <rect x="48" y="32" width="44" height="26" rx="10" fill="url(#robotHeadGrad)" stroke="#0ea5e9" stroke-width="1.4" />
+                <rect x="53" y="38" width="34" height="12" rx="6" fill="url(#visorGrad)" stroke="#38bdf8" stroke-width="0.6" />
+                <circle class="robot-eye-glow" cx="62" cy="44" r="3.2" fill="url(#eyeCoreGrad)" />
+                <circle class="robot-eye-glow" cx="78" cy="44" r="3.2" fill="url(#eyeCoreGrad)" />
+                <circle cx="63" cy="43" r="1" fill="#fff" />
+                <circle cx="79" cy="43" r="1" fill="#fff" />
+                <rect class="robot-scan" x="54" y="43" width="32" height="1.2" rx="0.6" fill="#00f0ff" opacity="0.6" />
+                <rect x="63" y="52" width="14" height="3" rx="1.5" fill="#0f172a" stroke="#67e8f9" stroke-width="0.6" />
+                <circle cx="66" cy="53.5" r="0.7" fill="#00f0ff" />
+                <circle cx="70" cy="53.5" r="0.7" fill="#00f0ff" />
+                <circle cx="74" cy="53.5" r="0.7" fill="#00f0ff" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="dancer-meta">
+        <div class="eq-bars" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SMALLER BGM Deck ═══ -->
     <section id="bgmDeck" class="bgm-deck" aria-label="Background Music Player">
       <div class="bgm-top">
         <div class="bgm-info">
@@ -378,6 +761,7 @@
     const bgmTitleEl = document.getElementById('bgmTitle');
     const volSlider = document.getElementById('volSlider');
     const volValue = document.getElementById('volValue');
+    const dancerStage = document.getElementById('dancerStage');
 
     ringFillEl.style.strokeDasharray = CIRCUMFERENCE.toFixed(2);
     bgmTitleEl.textContent = SONG_NAME;
@@ -438,29 +822,32 @@
       render();
     });
 
-    function syncPlayIcon() {
-      bgmPlayBtn.textContent = bgSong.paused ? '▶' : '❚❚';
-    }
-
-    async function tryPlaySong() {
-      if (!bgSong.src) return;
-      try {
-        await bgSong.play();
-        syncPlayIcon();
-      } catch {
-        syncPlayIcon();
+    function syncPlayState() {
+      if (bgSong.paused) {
+        bgmPlayBtn.textContent = '▶';
+        dancerStage.classList.remove('is-playing');
+      } else {
+        bgmPlayBtn.textContent = '❚❚';
+        dancerStage.classList.add('is-playing');
       }
     }
 
-    bgmPlayBtn.addEventListener('click', (e) => {
+    bgmPlayBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
       if (bgSong.paused) {
-        tryPlaySong();
+        try {
+          await bgSong.play();
+        } catch (err) {
+          console.log("Playback failed", err);
+        }
       } else {
         bgSong.pause();
-        syncPlayIcon();
       }
+      syncPlayState();
     });
+
+    bgSong.addEventListener('play', syncPlayState);
+    bgSong.addEventListener('pause', syncPlayState);
 
     volSlider.addEventListener('input', () => {
       const v = parseFloat(volSlider.value);
@@ -468,11 +855,6 @@
       volValue.textContent = `${Math.round(v * 100)}%`;
     });
 
-    window.addEventListener('pointerdown', () => {
-      if (bgSong.paused) tryPlaySong();
-    }, { once: true });
-
-    /* ── Anime Falling Effects: Neon Sakura Petals, Cyber Rain Streaks & Bokeh Orbs ── */
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
@@ -491,16 +873,15 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const isMobile = viewW < 520;
-      const petalCount = isMobile ? 24 : 42;
-      const streakCount = isMobile ? 14 : 26;
-      const orbCount = isMobile ? 6 : 12;
+      const petalCount = isMobile ? 20 : 44;
+      const streakCount = isMobile ? 12 : 26;
+      const orbCount = isMobile ? 5 : 10;
 
-      // 1. Falling Sakura Petals (with 3D flutter & pink/magenta anime glow)
       petals = Array.from({ length: petalCount }, () => ({
         x: Math.random() * viewW,
         y: Math.random() * viewH,
-        size: Math.random() * 7 + 5,
-        vy: Math.random() * 1.1 + 0.55,
+        size: Math.random() * 6.5 + 5,
+        vy: Math.random() * 1.1 + 0.6,
         vx: Math.random() * 0.8 - 0.15,
         swayAmp: Math.random() * 1.2 + 0.5,
         swayFreq: Math.random() * 0.02 + 0.01,
@@ -509,29 +890,27 @@
         rotSpeed: (Math.random() - 0.5) * 0.04,
         flip: Math.random() * Math.PI,
         flipSpeed: Math.random() * 0.04 + 0.015,
-        hue: Math.random() > 0.35 ? '#ff5ca8' : '#ff2a85',
-        alpha: Math.random() * 0.45 + 0.35
+        hue: Math.random() > 0.35 ? '#ff69b4' : '#ff2a85',
+        alpha: Math.random() * 0.45 + 0.4
       }));
 
-      // 2. Diagonal Cyber Light Streaks / Falling Sparks
       streaks = Array.from({ length: streakCount }, () => ({
         x: Math.random() * viewW,
         y: Math.random() * viewH,
         len: Math.random() * 26 + 14,
-        vy: Math.random() * 3.8 + 2.2,
-        vx: -0.65,
+        vy: Math.random() * 4 + 2.2,
+        vx: -0.7,
         color: Math.random() > 0.25 ? '#00f0ff' : '#ffe600',
-        alpha: Math.random() * 0.35 + 0.12
+        alpha: Math.random() * 0.4 + 0.18
       }));
 
-      // 3. Soft Anime Bokeh Light Orbs
       orbs = Array.from({ length: orbCount }, () => ({
         x: Math.random() * viewW,
         y: Math.random() * viewH,
-        r: Math.random() * 18 + 10,
-        vy: Math.random() * 0.35 + 0.15,
-        vx: (Math.random() - 0.5) * 0.25,
-        color: Math.random() > 0.5 ? 'rgba(255, 42, 133, 0.14)' : 'rgba(0, 240, 255, 0.12)'
+        r: Math.random() * 20 + 10,
+        vy: Math.random() * 0.4 + 0.18,
+        vx: (Math.random() - 0.5) * 0.28,
+        color: Math.random() > 0.5 ? 'rgba(255, 42, 133, 0.18)' : 'rgba(0, 240, 255, 0.16)'
       }));
     }
 
@@ -544,7 +923,7 @@
 
       const s = p.size;
       const grad = ctx.createLinearGradient(0, -s, 0, s);
-      grad.addColorStop(0, '#ffd1e8');
+      grad.addColorStop(0, '#ffe0f0');
       grad.addColorStop(0.55, p.hue);
       grad.addColorStop(1, '#9d174d');
 
@@ -561,7 +940,6 @@
     function animateEffects() {
       ctx.clearRect(0, 0, viewW, viewH);
 
-      // Bokeh Orbs
       for (const o of orbs) {
         o.y += o.vy;
         o.x += o.vx;
@@ -578,7 +956,6 @@
         ctx.fill();
       }
 
-      // Falling Cyber Light Streaks
       ctx.lineWidth = 1.3;
       ctx.lineCap = 'round';
       for (const st of streaks) {
@@ -596,7 +973,6 @@
         ctx.stroke();
       }
 
-      // Falling Sakura Petals
       for (const p of petals) {
         p.phase += p.swayFreq;
         p.y += p.vy;
@@ -622,7 +998,6 @@
     animateEffects();
     window.addEventListener('resize', initAnimeEffects);
 
-    tryPlaySong();
     render();
     timerId = setInterval(render, 1000);
   </script>
