@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#050814" />
-  <title>Next Chapter — Countdown</title>
+  <meta name="theme-color" content="#070510" />
+  <title>Moti // အလုပ်နားရန် — Countdown</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -17,47 +17,25 @@
     }
 
     :root {
-      --bg-deep: #050814;
-      --fg: #f1f5f9;
-      --fg-muted: #94a3b8;
-      --fg-subtle: #64748b;
-      --accent: #00f5c4;
+      --bg-deep: #070510;
+      --bg-panel: rgba(14, 10, 28, 0.84);
+      --fg: #f8fafc;
+      --fg-muted: #a5b4fc;
+      --pink: #ff2a85;
+      --cyan: #00f0ff;
+      --yellow: #ffe600;
       --warn: #ff8c42;
-      --critical: #ff3b6b;
-      --gold: #ffd166;
-      --card-bg: rgba(11, 16, 33, 0.86);
-      --card-border: rgba(148, 163, 184, 0.16);
-      --card-accent-border: rgba(0, 245, 196, 0.24);
-      --grid-line: rgba(148, 163, 184, 0.045);
-      --glow-primary: rgba(0, 245, 196, 0.2);
-      --glow-secondary: rgba(255, 209, 102, 0.1);
-      --shadow-card: 0 24px 64px -20px rgba(0, 0, 0, 0.75);
+      --critical: #ff2a55;
+      --border-pink: rgba(255, 42, 133, 0.34);
+      --border-cyan: rgba(0, 240, 255, 0.28);
+      --grid-line: rgba(0, 240, 255, 0.055);
+      --shadow-neon:
+        0 28px 70px -18px rgba(0, 0, 0, 0.85),
+        0 0 40px -12px rgba(255, 42, 133, 0.28),
+        0 0 60px -20px rgba(0, 240, 255, 0.22);
     }
 
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg-deep: #f1f5f9;
-        --fg: #0f172a;
-        --fg-muted: #475569;
-        --fg-subtle: #64748b;
-        --accent: #059669;
-        --warn: #c2410c;
-        --critical: #be123c;
-        --gold: #b45309;
-        --card-bg: rgba(255, 255, 255, 0.92);
-        --card-border: rgba(15, 23, 42, 0.1);
-        --card-accent-border: rgba(5, 150, 105, 0.25);
-        --grid-line: rgba(15, 23, 42, 0.045);
-        --glow-primary: rgba(5, 150, 105, 0.14);
-        --glow-secondary: rgba(180, 83, 9, 0.08);
-        --shadow-card: 0 20px 50px -20px rgba(15, 23, 42, 0.16);
-      }
-      meta[name="theme-color"] { content: "#f1f5f9"; }
-    }
-
-    html, body {
-      min-height: 100%;
-    }
+    html, body { min-height: 100%; }
 
     body {
       min-height: 100vh;
@@ -66,38 +44,34 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 50% 0%, var(--glow-primary), transparent 55%),
-        radial-gradient(circle at 85% 90%, var(--glow-secondary), transparent 45%),
+        radial-gradient(circle at 20% 10%, rgba(255, 42, 133, 0.24), transparent 48%),
+        radial-gradient(circle at 82% 88%, rgba(0, 240, 255, 0.22), transparent 50%),
         var(--bg-deep);
-      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      font-family: 'Space Grotesk', 'Noto Sans Myanmar', system-ui, sans-serif;
       color: var(--fg);
       overflow-x: hidden;
       position: relative;
       -webkit-font-smoothing: antialiased;
-      padding:
-        max(16px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(16px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     }
 
     #particles {
       position: fixed;
       inset: 0;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
     }
 
     .grid-overlay {
       position: fixed;
       inset: 0;
-      z-index: 1;
+      z-index: 0;
       background-image:
         linear-gradient(var(--grid-line) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 15%, transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 15%, transparent 80%);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 20%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 20%, transparent 82%);
       pointer-events: none;
     }
 
@@ -105,48 +79,49 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 420px;
-      background: var(--card-bg);
-      backdrop-filter: blur(24px) saturate(1.25);
-      -webkit-backdrop-filter: blur(24px) saturate(1.25);
-      border: 1px solid var(--card-border);
-      border-radius: 28px;
-      padding: 32px 28px 28px;
+      max-width: 430px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(26px) saturate(1.35);
+      -webkit-backdrop-filter: blur(26px) saturate(1.35);
+      border: 1px solid var(--border-pink);
+      border-radius: 26px;
+      padding: 28px 26px 24px;
       text-align: center;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-neon);
+      overflow: hidden;
     }
 
     .card::before {
       content: '';
       position: absolute;
       top: 0;
-      left: 18%;
-      right: 18%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--card-accent-border), transparent);
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--yellow));
     }
 
-    .header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
+    .hud-corner { position: absolute; width: 14px; height: 14px; pointer-events: none; opacity: 0.75; }
+    .hud-corner.tl { top: 12px; left: 12px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
+    .hud-corner.tr { top: 12px; right: 12px; border-top: 2px solid var(--pink); border-right: 2px solid var(--pink); }
+    .hud-corner.bl { bottom: 12px; left: 12px; border-bottom: 2px solid var(--pink); border-left: 2px solid var(--pink); }
+    .hud-corner.br { bottom: 12px; right: 12px; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
+
+    .header { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 20px; }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6875rem;
-      font-weight: 600;
+      gap: 8px;
+      font-family: 'JetBrains Mono', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--gold);
-      background: color-mix(in srgb, var(--gold) 12%, transparent);
-      border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
-      padding: 5px 12px;
+      color: var(--yellow);
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.18), rgba(0, 240, 255, 0.12));
+      border: 1px solid rgba(255, 230, 0, 0.35);
+      padding: 5px 14px;
       border-radius: 999px;
     }
 
@@ -154,54 +129,43 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--gold);
+      background: var(--pink);
+      box-shadow: 0 0 8px var(--pink);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
     }
 
     .title {
-      font-size: 1.375rem;
+      font-family: 'Noto Sans Myanmar', 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
+      line-height: 1.3;
+      background: linear-gradient(90deg, #ffffff 15%, #f9a8d4 60%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .target-meta {
-      font-size: 0.8125rem;
+    .sub-caption {
+      font-size: 0.85rem;
+      font-weight: 500;
       color: var(--fg-muted);
-      line-height: 1.4;
+      letter-spacing: 0.04em;
     }
 
-    /* Slightly larger ring + generous inner padding so 6-7 char readouts never touch the stroke */
-    .ring-wrap {
-      position: relative;
-      width: 244px;
-      height: 244px;
-      margin: 0 auto 20px;
-    }
-
-    svg.ring {
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-    .ring-track {
-      fill: none;
-      stroke: var(--card-border);
-      stroke-width: 6;
-    }
-
-    .ring-fill {
-      fill: none;
-      stroke: url(#ringGrad);
-      stroke-width: 6;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.35s ease;
-    }
+    .ring-wrap { position: relative; width: 242px; height: 242px; margin: 0 auto 18px; }
+    svg.ring { width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 0 14px rgba(255, 42, 133, 0.28)); }
+    .ring-track { fill: none; stroke: rgba(255, 255, 255, 0.07); stroke-width: 6; }
+    .ring-fill { fill: none; stroke: url(#ringGrad); stroke-width: 6.5; stroke-linecap: round; transition: stroke-dashoffset 0.35s ease; }
 
     .ring-inner {
       position: absolute;
       inset: 22px;
       border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(255, 42, 133, 0.08), transparent 72%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -211,30 +175,25 @@
 
     .timer {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.85rem;
+      font-size: 1.82rem;
       font-weight: 700;
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.03em;
       white-space: nowrap;
       color: var(--fg);
-      transition: color 0.25s ease;
+      text-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
     }
-
-    .timer.day-mode {
-      font-size: 1.45rem;
-      letter-spacing: -0.02em;
-    }
-
+    .timer.day-mode { font-size: 1.42rem; letter-spacing: -0.02em; }
     .timer.warn { color: var(--warn); }
     .timer.critical { color: var(--critical); }
-    .timer.complete { color: var(--accent); }
+    .timer.complete { color: var(--cyan); }
 
     .ring-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6875rem;
-      color: var(--fg-subtle);
-      letter-spacing: 0.06em;
+      font-family: 'JetBrains Mono', sans-serif;
+      font-size: 0.65rem;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
@@ -243,113 +202,119 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--fg-muted);
       min-height: 22px;
     }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
     .status.warn .status-dot { background: var(--warn); }
     .status.critical .status-dot { background: var(--critical); }
-    .status.complete .status-dot { background: var(--gold); }
+    .status.complete .status-dot { background: var(--yellow); }
 
-    .actions {
-      margin-top: 22px;
-      display: flex;
-      justify-content: center;
-    }
+    .actions { margin-top: 18px; display: flex; justify-content: center; }
 
     .toggle-btn {
       width: 100%;
-      min-height: 46px;
-      padding: 11px 20px;
+      min-height: 44px;
+      padding: 10px 18px;
       border-radius: 12px;
-      border: 1px solid var(--card-accent-border);
-      background: color-mix(in srgb, var(--accent) 10%, transparent);
-      color: var(--accent);
+      border: 1px solid var(--border-cyan);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(255, 42, 133, 0.1));
+      color: var(--fg);
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-      touch-action: manipulation;
+      transition: all 0.2s ease;
     }
-
     .toggle-btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--bg-deep);
+      border-color: var(--pink);
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.28), rgba(0, 240, 255, 0.22));
     }
 
-    .toggle-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
+    .bgm-deck {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(7, 5, 16, 0.65);
+      border: 1px solid rgba(255, 42, 133, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
     }
+    .bgm-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .bgm-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
 
-    @media (min-width: 640px) {
-      .toggle-btn {
-        width: auto;
-        min-width: 210px;
-      }
+    .bgm-play {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--pink);
+      background: rgba(255, 42, 133, 0.18);
+      color: #fff;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
     }
+    .bgm-play:hover { background: var(--pink); }
 
-    @media (max-width: 400px) {
-      .card {
-        padding: 24px 18px 22px;
-        border-radius: 24px;
-      }
-      .ring-wrap {
-        width: 212px;
-        height: 212px;
-      }
-      .ring-inner {
-        inset: 18px;
-      }
-      .timer {
-        font-size: 1.55rem;
-      }
-      .timer.day-mode {
-        font-size: 1.25rem;
-      }
+    .bgm-label {
+      font-family: 'JetBrains Mono', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pink);
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
+    .bgm-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--fg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
     }
+    .bgm-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--fg-muted);
+    }
+    .vol-slider { flex: 1; accent-color: var(--pink); height: 4px; cursor: pointer; }
   </style>
 </head>
 <body>
-  <canvas id="particles" aria-hidden="true"></canvas>
   <div class="grid-overlay" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
 
   <main class="card" aria-label="Countdown to Next Chapter">
+    <span class="hud-corner tl" aria-hidden="true"></span>
+    <span class="hud-corner tr" aria-hidden="true"></span>
+    <span class="hud-corner bl" aria-hidden="true"></span>
+    <span class="hud-corner br" aria-hidden="true"></span>
+
     <header class="header">
       <div class="pill">
         <span class="pill-dot" aria-hidden="true"></span>
         <span>Moti</span>
       </div>
       <h1 class="title">အလုပ်နားရန်</h1>
-      <p id="targetMeta" class="target-meta"></p>
+      <p class="sub-caption">😎</p>
     </header>
 
     <div class="ring-wrap">
       <svg class="ring" viewBox="0 0 220 220" aria-hidden="true">
         <defs>
           <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#00f5c4" />
-            <stop offset="100%" stop-color="#ffd166" />
+            <stop offset="0%" stop-color="#00f0ff" />
+            <stop offset="52%" stop-color="#ff2a85" />
+            <stop offset="100%" stop-color="#ffe600" />
           </linearGradient>
         </defs>
         <circle class="ring-track" cx="110" cy="110" r="100" />
@@ -358,7 +323,7 @@
 
       <div class="ring-inner">
         <div id="timer" class="timer" role="timer" aria-live="polite" aria-atomic="true">00:00:00</div>
-        <div id="ringSub" class="ring-sub">hours remaining</div>
+        <div id="ringSub" class="ring-sub">24H Cycle</div>
       </div>
     </div>
 
@@ -372,72 +337,77 @@
         Show Days + Time
       </button>
     </div>
+
+    <section id="bgmDeck" class="bgm-deck" aria-label="Background Music Player">
+      <div class="bgm-top">
+        <div class="bgm-info">
+          <button id="bgmPlayBtn" type="button" class="bgm-play" aria-label="Play or pause background song">▶</button>
+          <div>
+            <div class="bgm-label">Background Song</div>
+            <div id="bgmTitle" class="bgm-title">Custom Song</div>
+          </div>
+        </div>
+      </div>
+      <div class="bgm-controls">
+        <span>VOL</span>
+        <input id="volSlider" class="vol-slider" type="range" min="0" max="1" step="0.02" value="0.6" aria-label="Music volume" />
+        <span id="volValue">60%</span>
+      </div>
+    </section>
+
+    <audio id="bgSong" loop preload="auto"></audio>
   </main>
 
   <script>
     const TARGET_MS = Date.UTC(2026, 11, 24, 10, 30, 0);
-    const DAY_MS = 24 * 60 * 60 * 1000;
-    const RADIUS = 100;
-    const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-    const targetMetaEl = document.getElementById('targetMeta');
+    const DEFAULT_SONG_URL = 'https://files.catbox.moe/sgwfe5.mp3';
+    const SONG_NAME = 'Pshcho Berry';
+
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const CIRCUMFERENCE = 2 * Math.PI * 100;
+
     const timerEl = document.getElementById('timer');
     const ringSubEl = document.getElementById('ringSub');
     const ringFillEl = document.getElementById('ringFill');
     const statusEl = document.getElementById('status');
     const statusTextEl = document.getElementById('statusText');
     const toggleBtn = document.getElementById('toggleMode');
+    const bgSong = document.getElementById('bgSong');
+    const bgmPlayBtn = document.getElementById('bgmPlayBtn');
+    const bgmTitleEl = document.getElementById('bgmTitle');
+    const volSlider = document.getElementById('volSlider');
+    const volValue = document.getElementById('volValue');
 
     ringFillEl.style.strokeDasharray = CIRCUMFERENCE.toFixed(2);
-
-    const formattedTarget = new Intl.DateTimeFormat(undefined, {
-      dateStyle: 'medium',
-      timeStyle: 'short'
-    }).format(new Date(TARGET_MS));
-    targetMetaEl.textContent = `😎`;
+    bgmTitleEl.textContent = SONG_NAME;
+    bgSong.src = DEFAULT_SONG_URL;
+    bgSong.volume = parseFloat(volSlider.value);
 
     let showDays = false;
     let timerId = null;
-
     const pad2 = (n) => String(n).padStart(2, '0');
-
-    function decompose(totalSec) {
-      const days = Math.floor(totalSec / 86400);
-      const remAfterDays = totalSec % 86400;
-      const hours = Math.floor(remAfterDays / 3600);
-      const minutes = Math.floor((remAfterDays % 3600) / 60);
-      const seconds = totalSec % 60;
-      return { days, hours, minutes, seconds, totalHours: Math.floor(totalSec / 3600) };
-    }
-
-    function updateRing(remainingMs) {
-      if (remainingMs <= 0) {
-        ringFillEl.style.strokeDashoffset = '0';
-        return;
-      }
-      const dayRem = remainingMs % DAY_MS;
-      const dayProgress = dayRem === 0 ? 0 : 1 - (dayRem / DAY_MS);
-      ringFillEl.style.strokeDashoffset = (CIRCUMFERENCE * (1 - dayProgress)).toFixed(2);
-    }
 
     function render() {
       const remainingMs = Math.max(0, TARGET_MS - Date.now());
       const totalSec = Math.floor(remainingMs / 1000);
-      const { days, hours, minutes, seconds, totalHours } = decompose(totalSec);
+      const days = Math.floor(totalSec / 86400);
+      const rem = totalSec % 86400;
+      const hours = Math.floor(rem / 3600);
+      const minutes = Math.floor((rem % 3600) / 60);
+      const seconds = totalSec % 60;
+      const totalHours = Math.floor(totalSec / 3600);
 
-      updateRing(remainingMs);
+      const dayProgress = remainingMs <= 0 ? 1 : (1 - ((remainingMs % DAY_MS) || DAY_MS) / DAY_MS);
+      ringFillEl.style.strokeDashoffset = (CIRCUMFERENCE * (1 - dayProgress)).toFixed(2);
 
       if (remainingMs === 0) {
         timerEl.textContent = showDays ? '0d 00:00:00' : '00:00:00';
-        ringSubEl.textContent = 'unlocked';
+        ringSubEl.textContent = 'Unlocked';
         timerEl.className = `timer complete${showDays ? ' day-mode' : ''}`;
         statusEl.className = 'status complete';
         statusTextEl.textContent = 'Next chapter unlocked';
-
-        if (timerId) {
-          clearInterval(timerId);
-          timerId = null;
-        }
+        clearInterval(timerId);
         return;
       }
 
@@ -446,23 +416,19 @@
         ringSubEl.textContent = `${days} ${days === 1 ? 'day' : 'days'} left`;
       } else {
         timerEl.textContent = `${pad2(totalHours)}:${pad2(minutes)}:${pad2(seconds)}`;
-        ringSubEl.textContent = '24h cycle progress';
+        ringSubEl.textContent = '24H Cycle';
       }
 
       const isCritical = remainingMs <= 60 * 60 * 1000;
       const isWarn = !isCritical && remainingMs <= DAY_MS;
       const stateClass = isCritical ? 'critical' : isWarn ? 'warn' : '';
-
       timerEl.className = `timer ${stateClass}${showDays ? ' day-mode' : ''}`.trim();
       statusEl.className = `status ${stateClass}`.trim();
-
-      if (isCritical) {
-        statusTextEl.textContent = 'Unlocking within the hour';
-      } else if (isWarn) {
-        statusTextEl.textContent = 'Less than 24 hours remaining';
-      } else {
-        statusTextEl.textContent = 'Counting down to release';
-      }
+      statusTextEl.textContent = isCritical
+        ? 'Unlocking within the hour'
+        : isWarn
+        ? 'Less than 24 hours remaining'
+        : 'Counting down to release';
     }
 
     toggleBtn.addEventListener('click', () => {
@@ -472,14 +438,51 @@
       render();
     });
 
+    function syncPlayIcon() {
+      bgmPlayBtn.textContent = bgSong.paused ? '▶' : '❚❚';
+    }
+
+    async function tryPlaySong() {
+      if (!bgSong.src) return;
+      try {
+        await bgSong.play();
+        syncPlayIcon();
+      } catch {
+        syncPlayIcon();
+      }
+    }
+
+    bgmPlayBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (bgSong.paused) {
+        tryPlaySong();
+      } else {
+        bgSong.pause();
+        syncPlayIcon();
+      }
+    });
+
+    volSlider.addEventListener('input', () => {
+      const v = parseFloat(volSlider.value);
+      bgSong.volume = v;
+      volValue.textContent = `${Math.round(v * 100)}%`;
+    });
+
+    window.addEventListener('pointerdown', () => {
+      if (bgSong.paused) tryPlaySong();
+    }, { once: true });
+
+    /* ── Anime Falling Effects: Neon Sakura Petals, Cyber Rain Streaks & Bokeh Orbs ── */
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
-    let dots = [];
     let viewW = window.innerWidth;
     let viewH = window.innerHeight;
+    let petals = [];
+    let streaks = [];
+    let orbs = [];
 
-    function initDots() {
+    function initAnimeEffects() {
       viewW = window.innerWidth;
       viewH = window.innerHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -487,35 +490,139 @@
       canvas.height = viewH * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = viewW < 480 ? 18 : 32;
-      dots = Array.from({ length: count }, () => ({
+      const isMobile = viewW < 520;
+      const petalCount = isMobile ? 24 : 42;
+      const streakCount = isMobile ? 14 : 26;
+      const orbCount = isMobile ? 6 : 12;
+
+      // 1. Falling Sakura Petals (with 3D flutter & pink/magenta anime glow)
+      petals = Array.from({ length: petalCount }, () => ({
         x: Math.random() * viewW,
         y: Math.random() * viewH,
-        r: Math.random() * 1.5 + 0.6,
-        vy: -(Math.random() * 0.35 + 0.1),
-        alpha: Math.random() * 0.35 + 0.1
+        size: Math.random() * 7 + 5,
+        vy: Math.random() * 1.1 + 0.55,
+        vx: Math.random() * 0.8 - 0.15,
+        swayAmp: Math.random() * 1.2 + 0.5,
+        swayFreq: Math.random() * 0.02 + 0.01,
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.04,
+        flip: Math.random() * Math.PI,
+        flipSpeed: Math.random() * 0.04 + 0.015,
+        hue: Math.random() > 0.35 ? '#ff5ca8' : '#ff2a85',
+        alpha: Math.random() * 0.45 + 0.35
+      }));
+
+      // 2. Diagonal Cyber Light Streaks / Falling Sparks
+      streaks = Array.from({ length: streakCount }, () => ({
+        x: Math.random() * viewW,
+        y: Math.random() * viewH,
+        len: Math.random() * 26 + 14,
+        vy: Math.random() * 3.8 + 2.2,
+        vx: -0.65,
+        color: Math.random() > 0.25 ? '#00f0ff' : '#ffe600',
+        alpha: Math.random() * 0.35 + 0.12
+      }));
+
+      // 3. Soft Anime Bokeh Light Orbs
+      orbs = Array.from({ length: orbCount }, () => ({
+        x: Math.random() * viewW,
+        y: Math.random() * viewH,
+        r: Math.random() * 18 + 10,
+        vy: Math.random() * 0.35 + 0.15,
+        vx: (Math.random() - 0.5) * 0.25,
+        color: Math.random() > 0.5 ? 'rgba(255, 42, 133, 0.14)' : 'rgba(0, 240, 255, 0.12)'
       }));
     }
 
-    function stepDots() {
-      ctx.clearRect(0, 0, viewW, viewH);
-      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#00f5c4';
-      for (const d of dots) {
-        d.y += d.vy;
-        if (d.y < -10) d.y = viewH + 10;
-        ctx.globalAlpha = d.alpha;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      if (!prefersReducedMotion) requestAnimationFrame(stepDots);
+    function drawPetal(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(1, Math.max(0.25, Math.abs(Math.cos(p.flip))));
+      ctx.globalAlpha = p.alpha;
+
+      const s = p.size;
+      const grad = ctx.createLinearGradient(0, -s, 0, s);
+      grad.addColorStop(0, '#ffd1e8');
+      grad.addColorStop(0.55, p.hue);
+      grad.addColorStop(1, '#9d174d');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, -s);
+      ctx.bezierCurveTo(s * 0.9, -s * 0.6, s * 0.85, s * 0.55, 0, s);
+      ctx.bezierCurveTo(-s * 0.85, s * 0.55, -s * 0.9, -s * 0.6, 0, -s);
+      ctx.fill();
+
+      ctx.restore();
     }
 
-    initDots();
-    stepDots();
-    window.addEventListener('resize', initDots);
+    function animateEffects() {
+      ctx.clearRect(0, 0, viewW, viewH);
 
+      // Bokeh Orbs
+      for (const o of orbs) {
+        o.y += o.vy;
+        o.x += o.vx;
+        if (o.y - o.r > viewH) {
+          o.y = -o.r;
+          o.x = Math.random() * viewW;
+        }
+        const rad = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+        rad.addColorStop(0, o.color);
+        rad.addColorStop(1, 'transparent');
+        ctx.fillStyle = rad;
+        ctx.beginPath();
+        ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Falling Cyber Light Streaks
+      ctx.lineWidth = 1.3;
+      ctx.lineCap = 'round';
+      for (const st of streaks) {
+        st.y += st.vy;
+        st.x += st.vx;
+        if (st.y - st.len > viewH || st.x < -30) {
+          st.y = -st.len;
+          st.x = Math.random() * (viewW + 80);
+        }
+        ctx.globalAlpha = st.alpha;
+        ctx.strokeStyle = st.color;
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(st.x - st.vx * (st.len / st.vy), st.y - st.len);
+        ctx.stroke();
+      }
+
+      // Falling Sakura Petals
+      for (const p of petals) {
+        p.phase += p.swayFreq;
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.phase) * p.swayAmp;
+        p.rot += p.rotSpeed;
+        p.flip += p.flipSpeed;
+
+        if (p.y > viewH + 20) {
+          p.y = -20;
+          p.x = Math.random() * viewW;
+        }
+        if (p.x > viewW + 25) p.x = -25;
+        if (p.x < -25) p.x = viewW + 25;
+
+        drawPetal(p);
+      }
+
+      ctx.globalAlpha = 1;
+      if (!prefersReducedMotion) requestAnimationFrame(animateEffects);
+    }
+
+    initAnimeEffects();
+    animateEffects();
+    window.addEventListener('resize', initAnimeEffects);
+
+    tryPlaySong();
     render();
     timerId = setInterval(render, 1000);
   </script>
